@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HypePanel | Game Server Hosting by ItxHype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="loginView" class="auth-wrap">
+    <div class="auth-card">
+      <div class="logo">HYPE<span>PANEL</span></div>
+      <p class="sub">Game Server Control Panel &bull; Created by <b>ItxHype</b></p>
+      <input id="loginUser" placeholder="Admin Username">
+      <input id="loginPass" type="password" placeholder="Admin Password">
+      <button class="btn-primary" onclick="login()">Sign In to Dashboard</button>
+      <p class="hint">Tip: If no admin was created via CLI yet, click Sign In to enter Setup Mode.</p>
+    </div>
+  </div>
+
+  <div id="appView" class="layout" style="display:none;">
+    <aside class="sidebar">
+      <div class="logo">HYPE<span>PANEL</span></div>
+      <div class="credit-badge">Engineered by <b>ItxHype</b></div>
+      <nav>
+        <button class="nav-btn active" onclick="switchTab('serversTab', this)">Game Servers</button>
+        <button class="nav-btn" onclick="switchTab('nodesTab', this)">Nodes & Resources</button>
+        <button class="nav-btn" onclick="switchTab('adminsTab', this)">Admin Accounts</button>
+        <button class="nav-btn danger-nav" onclick="switchTab('dangerTab', this)">Wipe / Reset</button>
+      </nav>
+      <div class="sidebar-footer">
+        <span id="loggedUser">Admin</span>
+        <button class="btn-sm" onclick="logout()">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <section id="serversTab" class="tab-section">
+        <div class="card">
+          <h3>Deploy New Game Server</h3>
+          <div class="form-grid">
+            <input id="srvName" placeholder="Server Name (e.g., Survival SMP)">
+            <select id="srvEgg">
+              <option value="Minecraft Paper 1.21">Minecraft Paper 1.21</option>
+              <option value="Minecraft Purpur 1.21">Minecraft Purpur 1.21</option>
+              <option value="Minecraft Vanilla">Minecraft Vanilla</option>
+              <option value="Node.js Discord Bot">Node.js Discord Bot</option>
+              <option value="Python Application">Python Application</option>
+            </select>
+            <input id="srvRam" type="number" placeholder="RAM Allocation (MB) e.g. 4096">
+            <input id="srvPort" type="number" placeholder="Server Port e.g. 25565">
+            <select id="srvNode"></select>
+            <button class="btn-primary" onclick="createServer()">+ Create Server</button>
+          </div>
+        </div>
+        <h3 class="section-title">Active Game Servers</h3>
+        <div id="serversList"></div>
+      </section>
+
+      <section id="nodesTab" class="tab-section" style="display:none;">
+        <div class="card">
+          <h3>Connect Game Node</h3>
+          <div class="form-grid">
+            <input id="nodeName" placeholder="Node Name (e.g., IN-Node-01)">
+            <input id="nodeIp" placeholder="Node IP / FQDN">
+            <input id="nodeRam" type="number" placeholder="Total RAM (MB) e.g. 16384">
+            <input id="nodeDisk" type="number" placeholder="Total Disk (MB) e.g. 102400">
+            <button class="btn-primary" onclick="createNode()">+ Add Node</button>
+          </div>
+        </div>
+        <h3 class="section-title">Connected Nodes</h3>
+        <div id="nodesList"></div>
+      </section>
+
+      <section id="adminsTab" class="tab-section" style="display:none;">
+        <div class="card">
+          <h3>Add New Admin Account</h3>
+          <div class="form-grid">
+            <input id="admUser" placeholder="New Admin Username">
+            <input id="admEmail" placeholder="Admin Email">
+            <input id="admPass" type="password" placeholder="Admin Password">
+            <button class="btn-primary" onclick="createAdmin()">+ Create Admin</button>
+          </div>
+        </div>
+        <h3 class="section-title">Registered Admins</h3>
+        <div id="adminsList"></div>
+      </section>
+
+      <section id="dangerTab" class="tab-section" style="display:none;">
+        <div class="card danger-card">
+          <h3>Factory Wipe Everything</h3>
+          <p>Type <b>DELETE</b> below to permanently wipe all game servers, nodes, and admin accounts.</p>
+          <input id="wipeConfirm" placeholder="Type DELETE to confirm">
+          <button class="btn-danger" onclick="wipeAll()">Wipe Entire Panel</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
